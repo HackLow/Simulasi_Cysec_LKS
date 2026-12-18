@@ -1,0 +1,23 @@
+{
+  "name": "LKS Cyber Security 2026 - Lab Ubuntu",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y nginx php-fpm openssh-server && sudo mkdir -p /var/www/html /var/log/nginx && sudo cp -f bukti/app_sample.php /var/www/html/index.php 2>/dev/null || true && sudo cp -f bukti/access_log.txt /var/log/nginx/access.log 2>/dev/null || true && sudo cp -f bukti/server_config.txt /etc/ssh/sshd_config_sample.conf 2>/dev/null || true && sudo chown -R www-data:www-data /var/www/html",
+  "postStartCommand": "sudo service nginx start || true",
+  "forwardPorts": [80],
+  "portsAttributes": {
+    "80": {
+      "label": "Web Server Portal Internal",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
