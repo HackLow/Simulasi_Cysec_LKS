@@ -6,6 +6,7 @@ Repositori ini berisi lingkungan simulasi berbasis web untuk latihan persiapan *
 
 ## 🎯 Skenario Latihan
 **PT Nusantara FinTech Solusi** menggunakan portal keuangan internal untuk mengelola operasional staf, pemantauan sistem oleh administrator, dan konfigurasi inti oleh superadmin. Tim keamanan menduga terdapat celah kontrol akses serta aktivitas mencurigakan di dalam portal tersebut.
+**Tautan Portal Target:** [https://hacklow.github.io/Simulasi_Cysec_LKS/] 
 
 **Tugas Tim Anda:**
 1. Mengidentifikasi kerentanan pada autentikasi dan kontrol akses portal.
