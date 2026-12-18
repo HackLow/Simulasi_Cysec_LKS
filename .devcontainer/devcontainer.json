@@ -13,15 +13,13 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "bmewburn.vscode-intelephense-client"
-      ]
-      "settings": {
+        "bmewburn.vscode-intelephense-client"]
+    ,"settings": {
       "files.exclude": {
         "**/.devcontainer": true,
         "**/.git": true
       }
-    }
-      ],
+    },
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash"
       }
