@@ -10,11 +10,14 @@
 
   <!-- Navigasi Atas -->
   <header class="navbar">
-    <div class="brand">Nusantara<span>FinTech</span> <span class="badge">Corporate</span></div>
+    <div class="brand" onclick="navigateGuest('home')" style="cursor:pointer;">
+      Nusantara<span>FinTech</span> <span class="badge">Corporate</span>
+    </div>
     <nav id="navGuest">
-      <a href="#profil">Profil</a>
-      <a href="#layanan">Layanan</a>
-      <button class="btn-primary btn-sm" onclick="openLoginModal()">Masuk Portal</button>
+      <button class="nav-link active" id="navHome" onclick="navigateGuest('home')">Beranda</button>
+      <button class="nav-link" id="navProfile" onclick="navigateGuest('profile')">Profil</button>
+      <button class="nav-link" id="navServices" onclick="navigateGuest('services')">Layanan</button>
+      <button class="btn-primary btn-sm" id="navLogin" onclick="navigateGuest('login')">Masuk Portal</button>
     </nav>
     <nav id="navAuth" class="hidden">
       <span id="roleBadge" class="badge-role"></span>
@@ -22,34 +25,120 @@
     </nav>
   </header>
 
-  <!-- 1. BERANDA GUEST -->
-  <main id="viewGuest">
+  <!-- 1A. HALAMAN BERANDA GUEST -->
+  <main id="pageHome">
     <section class="hero">
       <div class="container">
         <h1>Solusi Manajemen Keuangan & Treasury Terpadu</h1>
         <p>Mengelola arus kas, pelaporan audit, dan kepatuhan transaksi perusahaan dengan standar keamanan tinggi sejak 2018.</p>
-        <button class="btn-primary" onclick="openLoginModal()">Akses Dashboard Staf</button>
+        <div class="hero-actions">
+          <button class="btn-light" onclick="navigateGuest('login')">Akses Dashboard Staf</button>
+          <button class="btn-ghost" onclick="navigateGuest('services')">Lihat Layanan</button>
+        </div>
       </div>
     </section>
 
-    <section id="profil" class="container section">
-      <h2>Profil Perusahaan</h2>
-      <p class="muted">PT Nusantara FinTech Solusi berbasis di Jawa Timur menyediakan infrastruktur pelaporan keuangan digital bagi lebih dari 140 mitra korporasi dan koperasi modern.</p>
+    <section class="container section">
       <div class="grid-3">
         <div class="card stat"><span>Mitra Korporasi</span><h3>140+</h3></div>
         <div class="card stat"><span>Transaksi Harian</span><h3>Rp 12,4 M</h3></div>
         <div class="card stat"><span>Status Sistem</span><h3>Operasional Normal</h3></div>
       </div>
     </section>
+  </main>
 
-    <section id="layanan" class="container section">
-      <h2>Layanan Utama</h2>
-      <div class="grid-3">
-        <div class="card"><h3>Cash Management</h3><p class="muted">Pemantauan saldo lintas rekening dan rekonsiliasi otomatis.</p></div>
-        <div class="card"><h3>Audit & Kepatuhan</h3><p class="muted">Pencatatan riwayat transaksi untuk kebutuhan audit internal dan eksternal.</p></div>
-        <div class="card"><h3>Manajemen Hak Akses</h3><p class="muted">Kontrol peran berjenjang antara staf, admin, dan superadmin.</p></div>
+  <!-- 1B. HALAMAN PROFIL PERUSAHAAN -->
+  <main id="pageProfile" class="container section hidden">
+    <div class="page-head">
+      <h2>Profil Perusahaan</h2>
+      <p class="muted">Mengenal lebih dekat PT Nusantara FinTech Solusi dan komitmen kami terhadap transparansi finansial.</p>
+    </div>
+
+    <div class="card mt-2">
+      <h3>Tentang Kami</h3>
+      <p class="muted mt-1">
+        Didirikan pada tahun 2018 di Jawa Timur, PT Nusantara FinTech Solusi menyediakan infrastruktur pelaporan keuangan digital, manajemen arus kas, dan sistem audit internal bagi lebih dari 140 mitra korporasi dan koperasi modern di Indonesia.
+      </p>
+    </div>
+
+    <div class="grid-2 mt-2">
+      <div class="card">
+        <h3>Visi</h3>
+        <p class="muted mt-1">Menjadi mitra infrastruktur keuangan digital yang paling tepercaya, aman, dan adaptif di tingkat nasional.</p>
       </div>
-    </section>
+      <div class="card">
+        <h3>Misi</h3>
+        <p class="muted mt-1">Menyederhanakan rekonsiliasi keuangan, memperkuat tata kelola audit internal, dan menjaga integritas data setiap mitra.</p>
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <h3>Struktur Keamanan & Kepatuhan</h3>
+      <table>
+        <thead><tr><th>Divisi</th><th>Tanggung Jawab Utama</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Treasury & Cash Ops</td><td>Pemantauan arus kas dan otorisasi pembayaran</td><td>Aktif</td></tr>
+          <tr><td>Internal Audit</td><td>Pemeriksaan laporan keuangan dan jejak transaksi</td><td>Aktif</td></tr>
+          <tr><td>IT & Cyber Security</td><td>Pengamanan portal, manajemen akses, dan audit log</td><td>Pemantauan 24/7</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- 1C. HALAMAN LAYANAN -->
+  <main id="pageServices" class="container section hidden">
+    <div class="page-head">
+      <h2>Layanan Utama</h2>
+      <p class="muted">Solusi finansial terintegrasi yang dirancang untuk kebutuhan operasional dan audit perusahaan.</p>
+    </div>
+
+    <div class="grid-3 mt-2">
+      <div class="card">
+        <h3>Cash Management</h3>
+        <p class="muted mt-1">Pemantauan saldo lintas rekening secara terpusat, penjadwalan pembayaran vendor, dan rekonsiliasi otomatis.</p>
+      </div>
+      <div class="card">
+        <h3>Audit & Kepatuhan</h3>
+        <p class="muted mt-1">Pencatatan riwayat transaksi secara terstruktur untuk mempermudah kebutuhan audit internal maupun eksternal.</p>
+      </div>
+      <div class="card">
+        <h3>Manajemen Hak Akses</h3>
+        <p class="muted mt-1">Kontrol peran berjenjang antara staf operasional, administrator sistem, dan superadmin keamanan.</p>
+      </div>
+    </div>
+
+    <div class="card mt-2 row-between">
+      <div>
+        <h3>Butuh Akses ke Portal Internal?</h3>
+        <p class="muted">Silakan masuk menggunakan kredensial perusahaan Anda untuk melihat dashboard sesuai peran.</p>
+      </div>
+      <button class="btn-primary" onclick="navigateGuest('login')">Ke Halaman Login</button>
+    </div>
+  </main>
+
+  <!-- 1D. HALAMAN LOGIN (FULL PAGE) -->
+  <main id="pageLogin" class="container section hidden">
+    <div class="login-wrapper">
+      <div class="card login-card">
+        <h2>Masuk ke Portal Internal</h2>
+        <p class="muted" style="font-size:0.9rem; margin:0.4rem 0 1.5rem;">
+          Masukkan kredensial perusahaan sesuai peran Anda (Staf, Admin, atau Superadmin).
+        </p>
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" placeholder="contoh: staff01" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary w-full" onclick="handleLogin()">Masuk</button>
+        <div id="loginMsg" class="msg"></div>
+        <div class="login-footer">
+          <button class="link-btn" onclick="navigateGuest('home')">&larr; Kembali ke Beranda</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- 2. DASHBOARD USER -->
@@ -107,27 +196,6 @@
       </table>
     </div>
   </main>
-
-  <!-- Modal Login -->
-  <div id="loginModal" class="modal hidden">
-    <div class="modal-card">
-      <div class="row-between">
-        <h3>Masuk ke Portal Internal</h3>
-        <button class="btn-close" onclick="closeLoginModal()">&times;</button>
-      </div>
-      <p class="muted" style="font-size:0.85rem; margin:0.5rem 0 1.2rem;">Masukkan kredensial perusahaan sesuai peran Anda.</p>
-      <div class="form-group">
-        <label for="loginUser">Username</label>
-        <input type="text" id="loginUser" placeholder="contoh: staff01" autocomplete="off" />
-      </div>
-      <div class="form-group">
-        <label for="loginPass">Password</label>
-        <input type="password" id="loginPass" placeholder="••••••••" />
-      </div>
-      <button class="btn-primary w-full" onclick="handleLogin()">Masuk</button>
-      <div id="loginMsg" class="msg"></div>
-    </div>
-  </div>
 
   <footer>&copy; 2026 PT Nusantara FinTech Solusi — Portal Latihan LKS Cyber Security</footer>
   <script src="app.js"></script>
