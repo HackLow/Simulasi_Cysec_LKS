@@ -1,34 +1,57 @@
-# Latihan Tim LKS Cyber Security 2026 — Incident Investigation Challenge
+# Latihan LKS Cyber Security 2026 — Portal Nusantara FinTech
 
-Repositori ini berisi materi latihan kolaboratif berbasis skenario nyata untuk persiapan seleksi **Cyber Security Practical Challenge Tingkat Kota Kediri 2026**.
+Repositori ini berisi lingkungan simulasi berbasis web untuk latihan persiapan **LKS Cyber Security 2026** secara beregu (2 siswa). Fokus utama latihan ini adalah **Web Application Security**, analisis log (**Incident Response**), dan penyusunan rencana perbaikan (**Security Remediation**).
 
-## 📖 Latar Belakang Skenario
-Sebuah organisasi melaporkan adanya aktivitas mencurigakan dan dugaan akses tidak sah pada layanan web internalnya. Sebagai tim *Incident Response*, kalian berdua diminta untuk memeriksa bukti digital yang telah diamankan, mengidentifikasi akar masalah pada aplikasi web maupun server Linux, serta merumuskan langkah perbaikan keamanan yang tepat.
+---
+
+## 🎯 Skenario Latihan
+**PT Nusantara FinTech Solusi** menggunakan portal keuangan internal untuk mengelola operasional staf, pemantauan sistem oleh administrator, dan konfigurasi inti oleh superadmin. Tim keamanan menduga terdapat celah kontrol akses serta aktivitas mencurigakan di dalam portal tersebut.
+
+**Tugas Tim Anda:**
+1. Mengidentifikasi kerentanan pada autentikasi dan kontrol akses portal.
+2. Menganalisis riwayat log aktivitas pada dashboard **Admin** untuk menyusun kronologi ancaman.
+3. Menemukan **2 *flag*** berformat `LKS26{...}` yang tersembunyi di dalam sistem sebagai bukti investigasi.
+4. Menyusun laporan teknis berisi bukti temuan, analisis risiko, dan rekomendasi perbaikan arsitektur.
+
+---
 
 ## 👥 Pembagian Peran Tim
-Kerjakan tantangan ini bersama-sama dengan membagi fokus sesuai empat bidang kompetensi lomba:
 
-* **Siswa A — Infrastruktur & Investigasi**
-  * Fokus: *Linux Server Security* & *Digital Forensic & Incident Investigation*
-  * Tugas: Memeriksa file konfigurasi server (`bukti/server_config.txt`) dan menelusuri log aktivitas (`bukti/access_log.txt`) untuk menyusun kronologi insiden.
-* **Siswa B — Aplikasi & Perbaikan**
-  * Fokus: *Web Application Security* & *Security Remediation*
-  * Tugas: Menganalisis kode aplikasi web (`bukti/app_sample.php`) untuk menemukan celah keamanan serta menyusun rekomendasi perbaikan dan langkah validasi keamanan.
+| Peran | Fokus Utama |
+| :--- | :--- |
+| **Siswa A** *(Reconnaissance & Log Analysis)* | Memetakan halaman publik (Beranda, Profil, Layanan), memantau riwayat & aliran *live log* tiap 3 detik pada dashboard Admin, serta menganalisis anomali/IP mencurigakan. |
+| **Siswa B** *(Web Security & Remediation)* | Mengaudit perilaku aplikasi web di sisi browser (*DevTools*), memeriksa pemisahan hak akses antar peran (**User, Admin, Superadmin**), dan merancang rekomendasi perbaikan sisi server (*server-side*). |
 
-*(Catatan: Meskipun memiliki fokus masing-masing, kalian wajib berdiskusi agar temuan dari log, konfigurasi, dan kode saling terhubung dalam satu laporan utuh.)*
+*(Kedua siswa wajib berdiskusi dan menyatukan temuan dalam satu laporan tim.)*
 
-## 📂 Struktur File
-* `bukti/server_config.txt` — Potongan konfigurasi layanan server Linux.
-* `bukti/access_log.txt` — Potongan catatan log akses server.
-* `bukti/app_sample.php` — Potongan kode aplikasi web yang terdampak.
-* `laporan/TEMPLATE_LAPORAN.md` — Kerangka laporan teknis yang wajib diisi.
+---
 
-## 🤖 Kebijakan Penggunaan AI
-Kalian **diperbolehkan** menggunakan Artificial Intelligence (AI) sebagai alat bantu analisis, pencarian referensi, maupun penyusunan solusi. Namun, penilaian tetap berfokus pada:
-1. Kemampuan memahami hasil yang diberikan AI.
-2. Kemampuan memvalidasi kebenaran informasi dan solusi secara kritis.
-3. Kemampuan menjelaskan dan mempertanggungjawabkan hasil pekerjaan secara mandiri saat wawancara teknis.
+## ⏱️ Alur & Alokasi Waktu
 
-## ⏱️ Alur & Durasi Latihan
-1. **Pengerjaan & Penyusunan Laporan (180 menit):** Diskusikan temuan dan isi `laporan/TEMPLATE_LAPORAN.md` (atau ekspor ke PDF).
-2. **Wawancara Teknis (10–15 menit per siswa):** Sesi tanya jawab mengenai proses investigasi, alasan pengambilan keputusan, dan bagian mana saja yang dibantu oleh AI.
+1. **Pengarahan & Persiapan (15 Menit)**  
+   Membuka tautan portal Nusantara FinTech, menyepakati pembagian peran, dan menyiapkan file laporan.
+2. **Investigasi & Penyusunan Laporan (180 Menit)**  
+   - **Eksplorasi (±60 menit):** Mencari celah, mengakses peran terkait, mengumpulkan tangkapan layar bukti, dan menemukan kedua *flag*.
+   - **Sinkronisasi Tim (±45 menit):** Menghubungkan temuan kelemahan web dengan aktivitas mencurigakan di log.
+   - **Penulisan Laporan (±75 menit):** Melengkapi dokumen `laporan/TEMPLATE_LAPORAN.md`.
+3. **Wawancara Teknis (10–15 Menit / Siswa)**  
+   Sesi tanya jawab terpisah bersama pembimbing untuk memverifikasi pemahaman masing-masing siswa.
+
+---
+
+## 📜 Aturan Pengerjaan
+* Gunakan **Developer Tools** (`F12`) di browser untuk analisis sisi klien secara wajar.
+* **Penggunaan AI diperbolehkan** sebagai alat bantu belajar/analisis, tetapi setiap temuan dan solusi wajib dipahami, divalidasi, serta dicatat pada bagian *Refleksi Penggunaan AI* di laporan.
+* *Flag* `LKS26{...}` **bukan satu-satunya penilaian**—setiap *flag* wajib disertai penjelasan *mengapa* celah tersebut berbahaya dan *bagaimana* cara memperbaikinya.
+* Dilarang melakukan pengujian ke luar lingkungan simulasi ini.
+
+---
+
+## 📂 Struktur Repositori
+* `index.html`, `style.css`, `app.js` — Berkas portal simulasi Nusantara FinTech.
+* `laporan/TEMPLATE_LAPORAN.md` — Kerangka laporan teknis tim yang wajib diisi dan dikumpulkan.
+* `README.md` — Panduan umum latihan ini.
+
+---
+
+*Disusun oleh: Junio Boy Smara Dinso, S.Pd. — Pelatihan Tim LKS Cyber Security 2026*
