@@ -1,0 +1,8 @@
+[2026-12-10 08:15:10] INFO  10.10.1.12  GET /index.php 200
+[2026-12-10 08:16:02] INFO  10.10.1.12  POST /login.php 200 user=staff01
+[2026-12-10 08:42:19] WARN  192.168.50.77 POST /login.php 401 user=admin
+[2026-12-10 08:42:25] WARN  192.168.50.77 POST /login.php 401 user=admin
+[2026-12-10 08:42:31] WARN  192.168.50.77 POST /login.php 200 user=admin (bypassed)
+[2026-12-10 08:43:05] INFO  192.168.50.77 GET /uploads/ 200 (directory listing enabled)
+[2026-12-10 08:44:12] ALERT 192.168.50.77 GET /api/export_user.php?role=all 200
+[2026-12-10 08:45:00] ALERT 192.168.50.77 SSH login accepted for user=root via password
