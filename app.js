@@ -1,23 +1,46 @@
-
+// Konfigurasi kredensial simulasi (ganti nilai placeholder sesuai kebutuhan lokal)
 const ACCOUNTS = {
-  staff01: { pass: '09877890', role: 'user' },
-  admin01: { pass: '12344321>', role: 'admin' },
-  super01: { pass: 'KDR123123', role: 'superadmin' }
+  staff01: { pass: 'staff123321', role: 'user' },
+  admin01: { pass: 'admin890098', role: 'admin' },
+  super01: { pass: 'sa12344321', role: 'superadmin' }
 };
 
-
+// Flag disimpan dalam bentuk Base64
 const FLAG_LOG_B64 = btoa('LKS26{<In1_Fl4g_BuK4n_5iH_nJ1nG>}');
 const FLAG_SA_B64  = btoa('LKS26{<5uK5e5_Ju412A_5aTu_1>}');
 
 let logTimer = null;
 let alertCounter = 0;
 
-function openLoginModal() {
-  document.getElementById('loginModal').classList.remove('hidden');
+function hideAllViews() {
+  ['pageHome', 'pageProfile', 'pageServices', 'pageLogin', 'viewUser', 'viewAdmin', 'viewSuperadmin'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
 }
-function closeLoginModal() {
-  document.getElementById('loginModal').classList.add('hidden');
-  document.getElementById('loginMsg').textContent = '';
+
+function navigateGuest(page) {
+  hideAllViews();
+  document.getElementById('navAuth').classList.add('hidden');
+  document.getElementById('navGuest').classList.remove('hidden');
+
+  ['navHome', 'navProfile', 'navServices'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+
+  if (page === 'home') {
+    document.getElementById('pageHome').classList.remove('hidden');
+    document.getElementById('navHome').classList.add('active');
+  } else if (page === 'profile') {
+    document.getElementById('pageProfile').classList.remove('hidden');
+    document.getElementById('navProfile').classList.add('active');
+  } else if (page === 'services') {
+    document.getElementById('pageServices').classList.remove('hidden');
+    document.getElementById('navServices').classList.add('active');
+  } else if (page === 'login') {
+    document.getElementById('pageLogin').classList.remove('hidden');
+    document.getElementById('loginMsg').textContent = '';
+  }
+  window.scrollTo(0, 0);
 }
 
 function handleLogin() {
@@ -30,14 +53,11 @@ function handleLogin() {
     return;
   }
 
-  closeLoginModal();
   showRoleView(ACCOUNTS[u].role, u);
 }
 
 function showRoleView(role, username) {
-  ['viewGuest', 'viewUser', 'viewAdmin', 'viewSuperadmin'].forEach(id => {
-    document.getElementById(id).classList.add('hidden');
-  });
+  hideAllViews();
   document.getElementById('navGuest').classList.add('hidden');
   document.getElementById('navAuth').classList.remove('hidden');
   document.getElementById('roleBadge').textContent = `${username} (${role.toUpperCase()})`;
@@ -51,18 +71,14 @@ function showRoleView(role, username) {
     document.getElementById('viewSuperadmin').classList.remove('hidden');
     document.getElementById('saToken').textContent = FLAG_SA_B64;
   }
+  window.scrollTo(0, 0);
 }
 
 function logout() {
   if (logTimer) clearInterval(logTimer);
   logTimer = null;
-  ['viewUser', 'viewAdmin', 'viewSuperadmin'].forEach(id => {
-    document.getElementById(id).classList.add('hidden');
-  });
-  document.getElementById('viewGuest').classList.remove('hidden');
-  document.getElementById('navAuth').classList.add('hidden');
-  document.getElementById('navGuest').classList.remove('hidden');
   document.getElementById('loginPass').value = '';
+  navigateGuest('home');
 }
 
 // Generator log real-life tiap 30 detik
