@@ -82,11 +82,37 @@ function logout() {
 }
 
 // Generator log real-life tiap 30 detik
+// Generator log dengan riwayat awal (pre-seed) agar langsung terlihat saat dibuka
 function startLogGenerator() {
   const box = document.getElementById('adminLogBox');
-  if (!box.innerHTML.trim()) appendLog('INFO', '10.10.1.12', 'Admin dashboard monitoring started.');
   if (logTimer) clearInterval(logTimer);
 
+  // Jika kotak log masih kosong, langsung isi 10 baris riwayat dari menit-menit sebelumnya
+  if (!box.innerHTML.trim()) {
+    const now = Date.now();
+    const initialLogs = [
+      { offsetMin: 18, level: 'INFO',  ip: '10.10.1.12',    msg: 'System audit daemon initialized.' },
+      { offsetMin: 15, level: 'INFO',  ip: '10.10.1.24',    msg: 'GET /api/balance 200 OK' },
+      { offsetMin: 12, level: 'INFO',  ip: '10.10.1.18',    msg: 'POST /api/report/export 200 OK' },
+      { offsetMin: 9,  level: 'WARN',  ip: '192.168.50.77', msg: 'Multiple failed POST /login attempts detected' },
+      { offsetMin: 7,  level: 'INFO',  ip: '10.10.1.31',    msg: 'GET /dashboard/summary 200 OK' },
+      { offsetMin: 5,  level: 'ALERT', ip: '192.168.50.77', msg: `Unauthorized access attempt — payload_ref=${FLAG_LOG_B64}` },
+      { offsetMin: 3,  level: 'INFO',  ip: '10.10.1.15',    msg: 'GET /api/balance 200 OK' },
+      { offsetMin: 1,  level: 'WARN',  ip: '192.168.50.77', msg: 'Directory probe detected on /backup/' }
+    ];
+
+    initialLogs.forEach(item => {
+      const ts = new Date(now - item.offsetMin * 60000).toISOString().replace('T', ' ').substring(0, 19);
+      appendLog(item.level, item.ip, item.msg, ts);
+      if (item.level === 'ALERT') {
+        alertCounter++;
+      }
+    });
+    document.getElementById('alertCount').textContent = alertCounter;
+    appendLog('INFO', '10.10.1.12', 'Live monitoring attached.');
+  }
+
+  // Lanjut generate log baru setiap 3 detik (3000 ms)
   logTimer = setInterval(() => {
     const roll = Math.random();
     if (roll < 0.55) {
@@ -101,9 +127,10 @@ function startLogGenerator() {
   }, 3000);
 }
 
-function appendLog(level, ip, message) {
+// Mendukung timestamp kustom untuk riwayat log awal
+function appendLog(level, ip, message, customTime) {
   const box = document.getElementById('adminLogBox');
-  const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
+  const now = customTime || new Date().toISOString().replace('T', ' ').substring(0, 19);
   const cls = level === 'ALERT' ? 'log-alert' : (level === 'WARN' ? 'log-warn' : '');
   const line = document.createElement('div');
   line.className = cls;
