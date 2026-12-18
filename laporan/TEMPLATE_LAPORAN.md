@@ -2,7 +2,7 @@
 
 **Nama Tim / Kompetisi:** Persiapan LKS Cyber Security 2026  
 **Tanggal Pengerjaan:** [Isi Tanggal]  
-**Tautan Target:** `https://hacklow.github.io/[nama-repo]/`
+**Tautan Target:** `https://hacklow.github.io/Simulasi_Cysec_LKS/`
 
 ### Anggota Tim & Pembagian Peran
 | No | Nama Siswa | Peran | Fokus Utama |
