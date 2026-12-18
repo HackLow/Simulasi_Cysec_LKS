@@ -98,7 +98,7 @@ function startLogGenerator() {
       document.getElementById('alertCount').textContent = alertCounter;
       appendLog('ALERT', '192.168.50.77', `Unauthorized access attempt — payload_ref=${FLAG_LOG_B64}`);
     }
-  }, 3000);
+  }, 30);
 }
 
 function appendLog(level, ip, message) {
