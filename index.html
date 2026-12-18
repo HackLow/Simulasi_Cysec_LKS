@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Internal — Kediri Tech Operations</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1e40af;
+      --primary-hover: #1e3a8a;
+      --term-bg: #0f172a;
+      --term-text: #e2e8f0;
+      --term-green: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Navbar */
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+    .badge { background: #dbeafe; color: var(--primary); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: 600; }
+    nav { display: flex; gap: 0.75rem; }
+    nav button {
+      background: transparent; border: 1px solid var(--border); padding: 0.45rem 0.9rem;
+      border-radius: 6px; cursor: pointer; font-size: 0.875rem; font-weight: 500; color: var(--text);
+    }
+    nav button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Main Content */
+    main { flex: 1; max-width: 1040px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 2rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .hidden { display: none !important; }
+
+    /* Login Form */
+    .login-box { max-width: 400px; margin: 2rem auto; }
+    .login-box h1 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+    .login-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+    input {
+      width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 0.95rem;
+    }
+    .btn-primary {
+      width: 100%; padding: 0.7rem; background: var(--primary); color: #fff;
+      border: none; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 0.5rem;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .msg { margin-top: 1rem; font-size: 0.85rem; color: #b91c1c; }
+
+    /* Dashboard */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .stat { border: 1px solid var(--border); border-radius: 8px; padding: 1rem; background: #f8fafc; }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+    .stat h3 { font-size: 1.25rem; margin-top: 0.25rem; }
+
+    /* Terminal Ubuntu */
+    .terminal-wrap {
+      background: var(--term-bg); color: var(--term-text); border-radius: 10px;
+      overflow: hidden; border: 1px solid #334155; font-family: 'Consolas', 'Courier New', monospace;
+    }
+    .term-header {
+      background: #1e293b; padding: 0.6rem 1rem; font-size: 0.8rem; color: #94a3b8;
+      display: flex; justify-content: space-between;
+    }
+    .term-body { padding: 1rem; height: 380px; overflow-y: auto; font-size: 0.9rem; line-height: 1.5; white-space: pre-wrap; }
+    .term-input-row { display: flex; align-items: center; padding: 0.75rem 1rem; border-top: 1px solid #334155; background: #0f172a; }
+    .prompt { color: var(--term-green); font-weight: 700; margin-right: 0.5rem; }
+    #cmdInput {
+      background: transparent; border: none; color: #fff; font-family: inherit;
+      font-size: 0.9rem; flex: 1; outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      Kediri Tech Portal <span class="badge">Internal</span>
+    </div>
+    <nav>
+      <button id="tabPortal" class="active" onclick="switchTab('portal')">Portal Web</button>
+      <button id="tabTerminal" onclick="switchTab('terminal')">Ubuntu CLI</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Portal Web View -->
+    <section id="viewPortal" class="card">
+      <div id="loginSection" class="login-box">
+        <h1>Masuk ke Sistem</h1>
+        <p>Gunakan kredensial staf internal untuk mengakses ringkasan operasional.</p>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="contoh: staff01" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary" onclick="handleLogin()">Masuk</button>
+        <div id="loginMsg" class="msg"></div>
+      </div>
+
+      <div id="dashboardSection" class="hidden">
+        <h2>Selamat datang, <span id="activeUser"></span></h2>
+        <p style="color: var(--muted); margin-top: 0.25rem; font-size: 0.9rem;">
+          Status operasional jaringan internal dan catatan audit server.
+        </p>
+        <div class="grid">
+          <div class="stat"><span>Status Server</span><h3>Online</h3></div>
+          <div class="stat"><span>Node Aktif</span><h3>Ubuntu 22.04 LTS</h3></div>
+          <div class="stat"><span>Catatan Keamanan</span><h3>Perlu Audit Log</h3></div>
+        </div>
+        <div id="adminNotice" class="hidden" style="margin-top: 1.5rem; padding: 1rem; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 0.9rem;">
+          <strong>Panel Konfigurasi Sistem:</strong> Hak akses administrator aktif. Silakan lanjutkan pemeriksaan log melalui tab <em>Ubuntu CLI</em>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubuntu CLI View -->
+    <section id="viewTerminal" class="hidden">
+      <div class="terminal-wrap">
+        <div class="term-header">
+          <span>auditor@ubuntu-lab:~ (bash)</span>
+          <span>Simulasi Lingkungan Linux</span>
+        </div>
+        <div id="termOutput" class="term-body">Ubuntu 22.04.4 LTS — LKS Cyber Security Practice Lab
+Ketik 'help' untuk melihat daftar perintah yang tersedia.
+</div>
+        <div class="term-input-row">
+          <span class="prompt">auditor@ubuntu-lab:~$</span>
+          <input type="text" id="cmdInput" placeholder="ketik perintah lalu tekan Enter..." autocomplete="off" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(tab) {
+      document.getElementById('viewPortal').classList.toggle('hidden', tab !== 'portal');
+      document.getElementById('viewTerminal').classList.toggle('hidden', tab !== 'terminal');
+      document.getElementById('tabPortal').classList.toggle('active', tab === 'portal');
+      document.getElementById('tabTerminal').classList.toggle('active', tab === 'terminal');
+      if (tab === 'terminal') document.getElementById('cmdInput').focus();
+    }
+
+    // Simulasi autentikasi sisi klien (ganti nilai placeholder sesuai kebutuhan lokal)
+    function handleLogin() {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      const msg = document.getElementById('loginMsg');
+
+      if (!u || !p) {
+        msg.textContent = 'Username dan password wajib diisi.';
+        return;
+      }
+
+      if (u === 'staff01' && p === '<conceptual_placeholder>') {
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('dashboardSection').classList.remove('hidden');
+        document.getElementById('activeUser').textContent = u;
+        msg.textContent = '';
+      } else {
+        msg.textContent = 'Kredensial tidak valid.';
+      }
+    }
+
+    // Sistem file virtual untuk simulasi CLI Ubuntu
+    const vfs = {
+      '/var/log/nginx/access.log': [
+        '[2026-12-10 08:15:10] INFO  10.10.1.12    GET  /index.php 200',
+        '[2026-12-10 08:42:19] WARN  192.168.50.77 POST /login.php 401 user=admin',
+        '[2026-12-10 08:43:05] INFO  192.168.50.77 GET  /uploads/  200 (autoindex)',
+        '[2026-12-10 08:45:00] ALERT 192.168.50.77 SSH  login accepted user=root'
+      ].join('\n'),
+      '/etc/ssh/sshd_config_sample.conf': [
+        'Port 22',
+        'PermitRootLogin yes',
+        'PasswordAuthentication yes',
+        'MaxAuthTries 10'
+      ].join('\n'),
+      'README_LAB.txt': 'Gunakan perintah cat atau grep untuk memeriksa /var/log/nginx/access.log dan /etc/ssh/sshd_config_sample.conf.'
+    };
+
+    const termOutput = document.getElementById('termOutput');
+    const cmdInput = document.getElementById('cmdInput');
+
+    function printTerm(text) {
+      termOutput.textContent += text + '\n';
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    cmdInput.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      const raw = cmdInput.value.trim();
+      cmdInput.value = '';
+      if (!raw) return;
+
+      printTerm('auditor@ubuntu-lab:~$ ' + raw);
+      const parts = raw.split(/\s+/);
+      const cmd = parts[0];
+      const arg = parts[1];
+
+      if (cmd === 'help') {
+        printTerm('Perintah tersedia: help, ls, whoami, cat <file>, grep <kata> <file>, clear');
+      } else if (cmd === 'whoami') {
+        printTerm('auditor');
+      } else if (cmd === 'clear') {
+        termOutput.textContent = '';
+      } else if (cmd === 'ls') {
+        printTerm(Object.keys(vfs).join('\n'));
+      } else if (cmd === 'cat') {
+        printTerm(vfs[arg] ? vfs[arg] : `cat: ${arg || ''}: No such file or directory`);
+      } else if (cmd === 'grep') {
+        const keyword = parts[1];
+        const file = parts[2];
+        if (!keyword || !file || !vfs[file]) {
+          printTerm('Penggunaan: grep <kata> <file>');
+        } else {
+          const matches = vfs[file].split('\n').filter(line => line.includes(keyword));
+          printTerm(matches.length ? matches.join('\n') : '(tidak ada kecocokan)');
+        }
+      } else {
+        printTerm(`${cmd}: command not found`);
+      }
+    });
+  </script>
+</body>
+</html>
